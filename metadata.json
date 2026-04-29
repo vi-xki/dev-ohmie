@@ -1,0 +1,8 @@
+{
+  "name": "ohmie - Premium Home Appliances",
+  "description": "A high-end, modern e-commerce and brand experience for premium home appliances, featuring advanced design and AI integration.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

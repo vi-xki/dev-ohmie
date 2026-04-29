@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@reference "tailwindcss";
+
+/* Additional global styles if needed */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased text-neutral-900 bg-white;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 30s infinite alternate ease-in-out;
+}
+
+@keyframes slow-zoom {
+  0% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1.15);
+  }
+}
