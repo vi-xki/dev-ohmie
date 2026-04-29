@@ -6,6 +6,7 @@ import Features from './Features';
 // import AIAdvisor from './components/AIAdvisor';
 import Footer from './Footer';
 import BookingModal from './BookingModal';
+import ContactFAB from './ContactFAB';
 import { login } from '../api/Users/axios';
 import { setCookie, setCache, getCookie } from '../utils/storage';
 
@@ -408,6 +409,8 @@ const Home: React.FC = () => {
       <section id="contact">
         <Footer onFounderClick={() => setCurrentPage('founder')} />
       </section>
+
+      <ContactFAB />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Phone, MessageCircle } from 'lucide-react';
 
 declare global {
@@ -10,39 +10,26 @@ declare global {
 
 const ContactFAB: React.FC = () => {
   const [isFabOpen, setIsFabOpen] = useState(false);
-  const [showButton, setShowButton] = useState(false);
+  const [scrollRotation, setScrollRotation] = useState(0);
   const fabRef = useRef<HTMLDivElement>(null);
-  const { scrollY } = useScroll();
-
-  useEffect(() => {
-  const handleScroll = () => {
-    if (window.scrollY > 200) {
-      setShowButton(true);
-      setIsFabOpen(true);   // open FAB on scroll
-    } else {
-      setShowButton(false);
-      setIsFabOpen(false);  // close when back to top
-    }
-  };
-
-  window.addEventListener("scroll", handleScroll);
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
-  const scrollRotate = useTransform(
-    scrollY,
-    [0, 1000],
-    [0, 360]
-  );
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 200) {
-        setShowButton(true);
+      const scrolled = window.scrollY;
+      
+      // Auto-open menu only when scrolled past 200px
+      if (scrolled > 200) {
+        setIsFabOpen(true);
       } else {
-        setShowButton(false);
+        setIsFabOpen(false);
       }
+      
+      // Calculate rotation (0 to 360 between 0 and 1000px scroll)
+      const rotation = (scrolled / 1000) * 360;
+      setScrollRotation(rotation);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -56,8 +43,6 @@ const ContactFAB: React.FC = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  if (!showButton) return null;
 
   return (
     <div
@@ -84,9 +69,8 @@ const ContactFAB: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-all flex-shrink-0"
-                onClick={e => {
+                onClick={() => {
                   if (typeof window !== 'undefined' && window.gtag_report_conversion) {
-                    e.preventDefault();
                     window.gtag_report_conversion('https://wa.me/919500512992?text=Hello, I am interested in your services.');
                   }
                 }}
@@ -128,7 +112,7 @@ const ContactFAB: React.FC = () => {
       <motion.button
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsFabOpen(!isFabOpen)}
-        style={{ rotate: scrollRotate }}
+        style={{ rotate: `${scrollRotation}deg` }}
         className="relative w-12 h-12 sm:w-12 sm:h-12 rounded-2xl 
        bg-gradient-to-tr from-[#ed155d] to-pink-500 
        shadow-[0_10px_30px_rgba(237,21,93,0.4)]
